@@ -1,0 +1,59 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://Scripts/PetriNetwork.gd" type="Script" id=1]
+[ext_resource path="res://Scenes/Tokens/Token.tscn" type="PackedScene" id=2]
+[ext_resource path="res://Scenes/Tokens/Flag.tscn" type="PackedScene" id=3]
+[ext_resource path="res://Scenes/Tokens/Player.tscn" type="PackedScene" id=4]
+[ext_resource path="res://Scenes/Place.tscn" type="PackedScene" id=5]
+[ext_resource path="res://Scenes/Tokens/Enemy.tscn" type="PackedScene" id=6]
+[ext_resource path="res://Scripts/DijkstraPathfinder.gd" type="Script" id=7]
+[ext_resource path="res://Scripts/RNG.gd" type="Script" id=8]
+
+[node name="PetriNetwork" type="Node2D" index="0"]
+
+script = ExtResource( 1 )
+Token = ExtResource( 2 )
+Flag = ExtResource( 3 )
+Player = ExtResource( 4 )
+Item = null
+Place = ExtResource( 5 )
+Enemy = ExtResource( 6 )
+Volcano = null
+
+[node name="Tokens" type="Node" parent="." index="0"]
+
+[node name="Flags" type="Node" parent="." index="1"]
+
+[node name="Places" type="Node" parent="." index="2"]
+
+[node name="DijkstraPathfinder" type="Node" parent="." index="3"]
+
+script = ExtResource( 7 )
+
+[node name="Itens" type="Node" parent="." index="4"]
+
+[node name="Players" type="Node" parent="." index="5"]
+
+[node name="Enemies" type="Node" parent="." index="6"]
+
+[node name="Volcanoes" type="Node" parent="." index="7"]
+
+[node name="StepTimer" type="Timer" parent="." index="8"]
+
+process_mode = 1
+wait_time = 1.0
+one_shot = false
+autostart = false
+
+[node name="RNG" type="Node" parent="." index="9"]
+
+script = ExtResource( 8 )
+
+[node name="SurpriseTimer" type="Timer" parent="." index="10"]
+
+process_mode = 1
+wait_time = 1.0
+one_shot = true
+autostart = false
+
+
